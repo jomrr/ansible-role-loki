@@ -2,14 +2,14 @@
 # role: loki
 # file: tasks/install.yml
 
-- name: LOKI | Create the service group
+- name: install | Create the service group
   become: true
   become_user: root
   ansible.builtin.group:
     name: loki
     system: true
 
-- name: LOKI | Create the service account
+- name: install | Create the service account
   become: true
   become_user: root
   ansible.builtin.user:
@@ -20,7 +20,7 @@
     create_home: false
     shell: /bin/false
 
-- name: LOKI | Trust the Grafana RPM signing key
+- name: install | Trust the Grafana RPM signing key
   become: true
   become_user: root
   ansible.builtin.rpm_key:
@@ -29,5 +29,5 @@
     state: present
   when: ansible_facts.os_family in ['RedHat', 'Suse']
 
-- name: LOKI | Install the official Grafana package for this platform
+- name: install | Install the official Grafana package for this platform
   ansible.builtin.include_tasks: "install-{{ ansible_facts.os_family }}.yml"

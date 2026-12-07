@@ -2,10 +2,10 @@
 # role: loki
 # file: tasks/main.yml
 
-- name: LOKI | Install Grafana Loki
+- name: Install Grafana Loki
   ansible.builtin.import_tasks: install.yml
 
-- name: LOKI | Create the systemd drop-in directory
+- name: Create the systemd drop-in directory
   become: true
   become_user: root
   ansible.builtin.file:
@@ -15,7 +15,7 @@
     group: root
     mode: '0755'
 
-- name: LOKI | Install the systemd sandbox and select the managed configuration
+- name: Install the systemd sandbox and select the managed configuration
   become: true
   become_user: root
   ansible.builtin.template:
@@ -24,9 +24,9 @@
     owner: root
     group: root
     mode: '0644'
-  notify: LOKI | Restart Loki
+  notify: Restart Loki
 
-- name: LOKI | Validate and install the configuration
+- name: Validate and install the configuration
   become: true
   become_user: root
   ansible.builtin.template:
@@ -39,12 +39,12 @@
     validate: /usr/bin/loki -config.file=%s -verify-config
   no_log: true
   diff: false
-  notify: LOKI | Restart Loki
+  notify: Restart Loki
 
-- name: LOKI | Apply pending service changes
+- name: Apply pending service changes
   ansible.builtin.meta: flush_handlers
 
-- name: LOKI | Enable and start the service
+- name: Enable and start the service
   become: true
   become_user: root
   ansible.builtin.systemd_service:

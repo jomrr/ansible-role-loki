@@ -2,7 +2,7 @@
 # role: loki
 # file: tasks/install-Suse.yml
 
-- name: LOKI | Configure the signed Grafana Zypper repository
+- name: install-Suse | Configure the signed Grafana Zypper repository
   become: true
   become_user: root
   ansible.builtin.template:
@@ -12,12 +12,12 @@
     group: root
     mode: '0644'
 
-- name: LOKI | Check whether Zypper can read the configured repository
+- name: install-Suse | Check whether Zypper can read the configured repository
   ansible.builtin.stat:
     path: /etc/zypp/repos.d/grafana.repo
   register: __loki_zypper_source
 
-- name: LOKI | Install Loki from the Grafana Zypper repository
+- name: install-Suse | Install Loki from the Grafana Zypper repository
   become: true
   become_user: root
   community.general.zypper:

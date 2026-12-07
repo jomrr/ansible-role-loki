@@ -2,21 +2,21 @@
 # role: loki
 # file: molecule/resources/playbooks/verify.yml
 
-- name: LOKI | Verify log ingestion and retrieval
+- name: Verify log ingestion and retrieval
   hosts: all
   gather_facts: true
   vars:
     __loki_url: http://127.0.0.1:3100
     __loki_timestamp: "{{ ansible_facts.date_time.epoch }}000000000"
   tasks:
-    - name: LOKI | Read the service state and effective sandbox settings
+    - name: Read the service state and effective sandbox settings
       ansible.builtin.systemd_service:
         name: loki.service
         state: started
       check_mode: true
       register: __loki_unit
 
-    - name: LOKI | Verify the running service sandbox
+    - name: Verify the running service sandbox
       ansible.builtin.assert:
         that:
           - __loki_unit.status.ActiveState == 'active'
@@ -28,7 +28,7 @@
           - __loki_unit.status.RestrictAddressFamilies.split() | sort == ['AF_INET', 'AF_INET6', 'AF_UNIX']
         quiet: true
 
-    - name: LOKI | Wait for the instance to accept requests
+    - name: Wait for the instance to accept requests
       ansible.builtin.uri:
         url: "{{ __loki_url }}/ready"
       register: __loki_ready
@@ -36,7 +36,7 @@
       retries: 60
       delay: 2
 
-    - name: LOKI | Send a log entry
+    - name: Send a log entry
       ansible.builtin.uri:
         url: "{{ __loki_url }}/loki/api/v1/push"
         method: POST
@@ -49,7 +49,7 @@
                 - ["{{ __loki_timestamp | string }}", "entry-{{ __loki_timestamp }}"]
         status_code: 204
 
-    - name: LOKI | Query the submitted entry with LogQL
+    - name: Query the submitted entry with LogQL
       ansible.builtin.uri:
         url: "{{ __loki_url }}/loki/api/v1/query_range?query=%7Bjob%3D%22molecule%22%7D"
       register: __loki_query

@@ -2,7 +2,7 @@
 # role: loki
 # file: tasks/install-Debian.yml
 
-- name: LOKI | Install the signing key for the Grafana APT repository
+- name: install-Debian | Install the signing key for the Grafana APT repository
   become: true
   become_user: root
   ansible.builtin.get_url:
@@ -12,7 +12,7 @@
     group: root
     mode: '0644'
 
-- name: LOKI | Configure the signed Grafana APT repository
+- name: install-Debian | Configure the signed Grafana APT repository
   become: true
   become_user: root
   ansible.builtin.copy:
@@ -23,7 +23,7 @@
     mode: '0644'
   register: __loki_apt_repository
 
-- name: LOKI | Prefer the Grafana build of the Loki package
+- name: install-Debian | Prefer the Grafana build of the Loki package
   become: true
   become_user: root
   ansible.builtin.template:
@@ -33,12 +33,12 @@
     group: root
     mode: '0644'
 
-- name: LOKI | Check whether APT can read the configured repository
+- name: install-Debian | Check whether APT can read the configured repository
   ansible.builtin.stat:
     path: /etc/apt/sources.list.d/grafana.sources
   register: __loki_apt_source
 
-- name: LOKI | Install Loki from APT
+- name: install-Debian | Install Loki from APT
   become: true
   become_user: root
   ansible.builtin.apt:

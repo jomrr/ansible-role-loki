@@ -10,7 +10,6 @@ argument_specs:
       loki_config:
         type: dict
         default: {}
-        no_log: true
         description: Native Loki YAML settings, including listeners, limits, schema periods,
           storage, ring and ruler.
       loki_config_mode:
